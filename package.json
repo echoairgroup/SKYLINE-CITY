@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b --pretty false",
-    "test:engine": "tsc --target ES2022 --module commonjs --moduleResolution node --outDir .tmp-test src/game/types.ts src/engine/cityEngine.ts src/game/saveStore.ts && echo '{\"type\":\"commonjs\"}' > .tmp-test/package.json && node tests/cityEngine.test.cjs && node tests/saveStore.test.cjs && rm -rf .tmp-test"
+    "test:engine": "tsc --skipLibCheck --target ES2022 --module commonjs --moduleResolution node --outDir .tmp-test src/game/types.ts src/engine/cityEngine.ts src/game/saveStore.ts && echo '{\"type\":\"commonjs\"}' > .tmp-test/package.json && node tests/cityEngine.test.cjs && node tests/saveStore.test.cjs && rm -rf .tmp-test"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.4",
