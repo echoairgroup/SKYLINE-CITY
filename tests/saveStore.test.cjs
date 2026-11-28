@@ -39,7 +39,24 @@ function fileFor(value, size = 0) {
   await assert.rejects(() => importCity(fileFor({ ...validCity, tiles: { '30,0': { road: true } } })), /supported SKYLINE city save/);
   await assert.rejects(() => importCity(fileFor({ ...validCity, tiles: { '0,0': { road: 'yes' } } })), /supported SKYLINE city save/);
   await assert.rejects(() => importCity(fileFor({ ...validCity, tiles: { '0,0': { road: true, zone: 'residential' } } })), /supported SKYLINE city save/);
-  await assert.rejects(() => importCity(fileFor({ ...validCity, tiles: { '0,0': { zone: 'residential', building: { id: 'x', kind: 'industrial', level: 1, residents: 0, jobs: 16 } } })), /supported SKYLINE city save/);
+  await assert.rejects(
+    () => importCity(fileFor({
+      ...validCity,
+      tiles: {
+        '0,0': {
+          zone: 'residential',
+          building: {
+            id: 'x',
+            kind: 'industrial',
+            level: 1,
+            residents: 0,
+            jobs: 16,
+          },
+        },
+      },
+    })),
+    /supported SKYLINE city save/,
+  );
   await assert.rejects(() => importCity(fileFor(validCity, 2_000_001)), /too large/);
 
   console.log('SKYLINE save validation tests passed.');
