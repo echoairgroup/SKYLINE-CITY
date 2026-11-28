@@ -17,10 +17,8 @@ export default function CityScene({ city, tool, selectedCell, onTileAction }: Pr
   const selectedRef = useRef(selectedCell);
   useEffect(() => { actionRef.current = onTileAction; }, [onTileAction]);
   useEffect(() => { toolRef.current = tool; }, [tool]);
-  useEffect(() => { cityRef.current = city; selectedRef.current = selectedCell; drawScene(); });
-
   const drawRef = useRef<(() => void) | null>(null);
-  const drawScene = () => { drawRef.current?.(); };
+  useEffect(() => { cityRef.current = city; selectedRef.current = selectedCell; drawRef.current?.(); });
 
   useEffect(() => {
     const host = hostRef.current;
